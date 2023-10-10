@@ -15,3 +15,7 @@ It should be possible go into several non-interactive animation modes:
 * Traditional turtle animation of it slowing moving through its path
 * Slo-mo optimization from initial parameters to best-fit parameters
 * Slow/smooth interpolation between different drawings in the sample space (with the ability to pause at any of them)
+
+### Scatter plots
+
+It would be interesting to experiment with drawing a scatter plot of the vertices of, say, 100 different sampled drawings (not drawing any lines because it would be too cluttered). Then you can progressively filter them by drawing selection boxes around clusters of points. ie, if I select a cluster of dots for vertex A, I am filtering down to the samples that had those locations for A, and then I only show dots anywhere else that are taken from those samples.
