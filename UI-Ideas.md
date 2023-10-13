@@ -1,11 +1,12 @@
 Assuming some kind of code representation of a drawing (LOGO etc): UI similar to ShaderToy & co: codepane on one side, canvas on the other, hit "play" to update the canvas from the code.
 
-### Canvas interactions
+### Canvas interaction ideas
 
 * You should be able to drag a point and have the drawing change to match, by adding a new loss function for the distance between that point and your cursor. (The "stickiness" of this can be tuned, in terms of how this gets weighted vs existing constraints).
 * You should be able to click on any two points and see the length of the line between them, both as a current value and also as an equation based on named parameters.
-* Similarly with the angle between any two line segments.
-* As with the ability to drag a point, you should be able to type in specific lengths/angles and have it try to satisfy these.
+* With those two points selected, you should be able to use left/right arrows to move them closer or further away.
+* Similarly: with any 3 points, you can see an angle, and use left/right to increase/decrease it.
+* In the code, you should be able to "bind" a parameter to a pair of keys to increase/decrease it interactively.
 * You should be able to show/hide hidden construction lines (eg "pen up" lines).
 
 ### Animations
