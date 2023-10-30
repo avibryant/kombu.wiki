@@ -3,6 +3,6 @@ Can we visualize loss as "stress" being put on visible lines? This is hard becau
 Maybe something like this: imagine a line with length `L`. We have parameters `P` and a `loss` function.
 Can we define a `tension` for `L` as:
 
-`tension(L) = err(P + dP/dL) - err(P)`
+`tension(L) = loss(P + dP/dL) - loss(P)`
 
 And then we use color/stroke to visualize the sign and magnitude of `tension(L)`?
