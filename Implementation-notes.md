@@ -44,6 +44,7 @@ Here's what I was able to glean from the generated code in `build/release.wat`:
      call $~lib/rt/stub/__alloc
      local.set $0
     end
+    ...
    ```
   * This raises the question: is it possible to do a "placement new"? I.e., is there a way to pass a value for `this` to the constructor?
 - The generated code for `staticSum` passes `0` for `this`, which means that `$~lib/rt/stub/__alloc` will get called to allocate memory for the object: 
@@ -57,3 +58,4 @@ Here's what I was able to glean from the generated code in `build/release.wat`:
     call $assembly/index/Test#constructor
     ...
    ```
+- However, looking at the implementation of `$~lib/rt/stub/__alloc` suggests that it's allocating a memory-managed object, because the body has a call to `$~lib/rt/common/BLOCK#set:mmInfo` in it.
