@@ -1,5 +1,9 @@
 Assuming some kind of code representation of a drawing (LOGO etc): UI similar to ShaderToy & co: codepane on one side, canvas on the other, hit "play" to update the canvas from the code.
 
+### Labels
+* You should be able to place a label at a point made up of any number of `string` and `Num` elements
+* ideally we would have a center for the label that is constrained by distance to the point, but by trying not to intersect any visible lines within a certain radius circle
+
 ### Scale and zoom
 * Points should resist being placed beyond the edge of the screen
 * The origin should be a parameter that can respond accordingly
