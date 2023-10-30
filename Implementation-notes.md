@@ -55,4 +55,5 @@ Here's what I was able to glean from the generated code in `build/release.wat`:
     i32.const 0
     i32.const 5
     call $assembly/index/Test#constructor
+    ...
    ```
