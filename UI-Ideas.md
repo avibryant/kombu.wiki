@@ -1,5 +1,17 @@
 Assuming some kind of code representation of a drawing (LOGO etc): UI similar to ShaderToy & co: codepane on one side, canvas on the other, hit "play" to update the canvas from the code.
 
+### Scale and zoom
+* Points should resist being placed beyond the edge of the screen
+* The origin should be a parameter that can respond accordingly
+* There can be a scaling factor that applies to everything if needed to keep things within the screen
+
+### Stickiness
+* Except when being dragged, points should prefer to stay where they are
+* This stickiness should be able to be increased/decreased interactively
+
+### Gestures
+* If you seem to be dragging along a visible line, prefer to keep the point on that line
+
 ### Canvas interaction ideas
 
 * You should be able to drag a point and have the drawing change to match, by adding a new loss function for the distance between that point and your cursor. (The "stickiness" of this can be tuned, in terms of how this gets weighted vs existing constraints).
