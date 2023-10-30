@@ -25,3 +25,24 @@ Listing a bunch of operations. How do we best express these in an API or DSL?
 * currently on a line
 * currently pointing a specific angle
 
+or equivalently, constraints for:
+* distance(point,point)
+* distance(point,line)
+* distance(angle,angle)
+
+### Point construction
+
+Useful to be able to construct points from lines without involving the turtle
+* midpoint of line
+* point somewhere on line
+* intersection of two lines
+
+### Circles
+
+Circles and circular arcs are an obvious and useful extension. Ops maybe like:
+
+* circle with (known or unknown) radius centered on turtle/pt
+* constraint: point on circle
+* constraint: line tangent to circle
+
+However, maybe these can all be done with the turtle & point ops? Would prefer to defer to an SDF API for rendering.
