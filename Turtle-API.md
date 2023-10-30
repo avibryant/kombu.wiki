@@ -46,3 +46,7 @@ Circles and circular arcs are an obvious and useful extension. Ops maybe like:
 * constraint: line tangent to circle
 
 However, maybe these can all be done with the turtle & point ops? Would prefer to defer to an SDF API for rendering.
+
+### Time
+
+There should be some kind of (-1,1) wave oscillator available as a parameter that can be used to animate things over time.
