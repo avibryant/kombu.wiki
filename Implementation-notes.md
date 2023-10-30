@@ -58,4 +58,3 @@ Here's what I was able to glean from the generated code in `build/release.wat`:
     call $assembly/index/Test#constructor
     ...
    ```
-- However, looking at the implementation of `$~lib/rt/stub/__alloc` suggests that it's allocating a memory-managed object, because the body has a call to `$~lib/rt/common/BLOCK#set:mmInfo` in it.
