@@ -58,3 +58,12 @@ Here's what I was able to glean from the generated code in `build/release.wat`:
     call $assembly/index/Test#constructor
     ...
    ```
+- It appears that we can use `heap.free` to manually free memory for the instance:
+  ```
+  export function staticSum(): i32 {
+    const t = new Test()
+    const ans = t.sum(4, 6)
+    heap.free(changetype<i32>(t))
+    return ans
+  }
+  ```
