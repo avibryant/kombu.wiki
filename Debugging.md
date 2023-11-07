@@ -76,8 +76,7 @@ Then, you can run your script via `node optimize.js`.
 To debug with source maps (which lets you step through the original AssemblyScript code), create a file named `optimize.html` with contents like this:
 
 ```html
-<!DOCTYPE html>
-<html><head><script src="optimize.js"></script></head><body></body></html>
+<!DOCTYPE html><html><head><script type="module" src="optimize.js"></script></head><body></body></html>
 ```
 
 Then, install the [serve](https://www.npmjs.com/package/serve) package from npm and serve the contents of the kombu root by running `npx serve`. You should be able to set a breakpoint in optimize.js and step into the AssemblyScript from there.
