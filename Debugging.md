@@ -1,10 +1,16 @@
-## Debugging tests
+## Wasm
+
+Unfortunately, we don't have useful source maps for the Wasm code, since some of it is generated at runtime.
+
+It can be helpful to look at build/release.wat, which retains some symbols from AssemblyScript. This generally aligns pretty closely with the disassembly that you'll see in the Chrome dev tools, so it can help you find your way.
+
+## Tests
 
 Use `npm run test:debug`, then go to [chrome://inspect/](chrome://inspect/) and click the "inspect" link under "Remote Target":
 
 ![CleanShot 2023-11-07 at 12 59 19@2x](https://github.com/avibryant/kombu/assets/17293/35f54379-d3cf-4fca-9d88-ebbaf8290679)
 
-## Debugging LBFGS
+## LBFGS
 
 If you suspect that the AssemblyScript version of LBFGS is not correct, you can compare it's behaviour to LBFGS.java. Just uncomment the tracing code in assembly/util.ts. E.g.:
 
@@ -66,3 +72,12 @@ Before you can run this, you'll need to remove all calls to `getParam`/`setParam
 ```
 
 Then, you can run your script via `node optimize.js`.
+
+To debug with source maps (which lets you step through the original AssemblyScript code), create a file named `optimize.html` with contents like this:
+
+```html
+<!DOCTYPE html>
+<html><head><script src="optimize.js"></script></head><body></body></html>
+```
+
+Then, install the [serve](https://www.npmjs.com/package/serve) package from npm and serve the contents of the kombu root by running `npx serve`. You should be able to set a breakpoint in optimize.js and step into the AssemblyScript from there.
