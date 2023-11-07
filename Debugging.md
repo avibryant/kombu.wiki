@@ -1,3 +1,35 @@
+## Debugging LBFGS
+
+If you suspect that the AssemblyScript version of LBFGS is not correct, you can compare it's behaviour to LBFGS.java. Just uncomment the tracing code in assembly/util.ts. E.g.:
+
+```
+@inline
+export function getParam(i: u32): f64 {
+  return traceParam(i, load<f64>(i * sizeof<f64>()))
+  // return load<f64>(i * sizeof<f64>())
+}
+```
+
+Then, when you run optimization, you'll see some output like this:
+
+```
+// param 0 8
+// loss 160
+// grad  0 20
+// param 0 7
+// loss 140
+complete = lb.apply(160, new double[]{ 20 });
+// grad  0 20
+// param 0 3
+// loss 60
+complete = lb.apply(140, new double[]{ 20 });
+// grad  0 20
+// param 0 -13
+// loss 260
+```
+
+The output is Java code that you can use with [Rainier's LBFGS.java](https://github.com/stripe/rainier/blob/develop/rainier-sampler/src/main/scala/com/stripe/rainier/optimizer/LBFGS.java).
+
 ## Debugging the Wasm link step
 
 At build time, we compile our AssemblyScript code into Wasm. At runtime, we have a "link" step, where we combine the prebuilt WebAssembly with code that we generate at runtime. If you suspect a problem with the link step, you can try running `optimize` using only the prebuilt code.
