@@ -9,7 +9,7 @@ import { optimize } from "./build/release.js"
 optimize(1, 50, 5, 0.1)
 ```
 
-Before you can run this, you'll need to remove all calls to `getParam`/`setParam`, `evaluateLoss`, and `evaluateGradient`, as those are linked at runtime. Instead, you can hard code or manually compete the gradient/loss values. E.g.:
+Before you can run this, you'll need to remove all calls to `getParam`/`setParam`/`evaluateLoss`/`evaluateGradient` in the AssemblyScript code, as those are linked at runtime. Instead, you can hard code or manually compete the gradient/loss values. E.g.:
 
 ```
   const x = newStaticArray<f64>(numFreeParams)
