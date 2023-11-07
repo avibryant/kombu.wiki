@@ -1,3 +1,9 @@
+## Debugging tests
+
+Use `npm run test:debug`, then go to [chrome://inspect/](chrome://inspect/) and click the "inspect" link under "Remote Target":
+
+![CleanShot 2023-11-07 at 12 59 19@2x](https://github.com/avibryant/kombu/assets/17293/35f54379-d3cf-4fca-9d88-ebbaf8290679)
+
 ## Debugging LBFGS
 
 If you suspect that the AssemblyScript version of LBFGS is not correct, you can compare it's behaviour to LBFGS.java. Just uncomment the tracing code in assembly/util.ts. E.g.:
