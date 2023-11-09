@@ -3,8 +3,8 @@ Question: can we get equivalent symbolic simplifications to Rainier's representa
 Notation: 
 * capital letters represent operation nodes or parameter nodes.
 * lowercase letters represent constants
-* `<` here represents a comparison by some O(1) computable total ordering of nodes (to be discussed later)
-* `(LHS) => RHS` means that whenever an expression with the LHS form is constructed, it is immediately normalized to the RHS
+* `<` here represents a comparison by some O(1) computable total ordering of nodes
+* `LHS => RHS` means that whenever an expression with the LHS form is constructed, it is immediately normalized to the RHS
 * these rules are applied recursively until a fixed point
 
 Rules:
