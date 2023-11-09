@@ -10,12 +10,14 @@ Notation:
 Rules:
 
 * Reorder commutative operations to be in canonical order
+
 ```
 A + B => B + A iff B < A
 A * B => B * A iff B < A
 ```
 
 * Look inside chained operations of the same type to enforce canonical order
+
 ```
 A + (B + C) => B + (A + C) iff B < A
 A * (B * C) => B * (A * C) iff B < A
