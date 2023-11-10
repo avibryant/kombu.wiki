@@ -29,7 +29,7 @@ A + (B + C) => B + (A + C) iff B < A
 A * (B * C) => B * (A * C) iff B < A
 ```
 
-* Normalizing chained operations of the same type to be "cons lists".
+* Normalize chained operations of the same type to be "cons lists".
 ```
 (A + B) + C => A + (B + C)
 (A * B) * C => A * (B * C)
