@@ -1,21 +1,21 @@
-# Question:
+# Question
 Can we get equivalent symbolic simplifications to Rainier's representation, using a more conventional binary/unary op expression graph, plus rewrite rules?
 
-# Observations: 
+# Observations
 * this is really only about the binary operations. The unary operations have their own identities but they are pretty self contained, and the binary ops can safely treat eg `log(x)` as a black box.
 * the trick to simplification is really _reordering_. It's easy to recognize when two terms can be combined if they are right beside each other in the operation tree.
 * you can only safely reorder commutative operations, so preferencing commutative ops is helpful.
 
 Here's a crack at it.
 
-# Notation: 
+# Notation
 * capital letters represent operation nodes or parameter nodes.
 * lowercase letters represent constants
 * `<` here represents a comparison by some quickly computable total ordering of nodes
 * `LHS => RHS` means that whenever an expression with the LHS form is constructed, it is immediately normalized to the RHS
 * these rules are applied recursively until a fixed point
 
-# Rules:
+# Rules
 
 * Reorder commutative operations to be in canonical order
 
