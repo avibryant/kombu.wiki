@@ -88,9 +88,9 @@ A * A => A^2
 A < xA < yA < A^x < A^y < B < xB ...
 ```
 
-* Bare constants sort at the end
+* Bare constants sort to the start
 ```
-A < x
+x < A
 ```
 
 # Total ordering
