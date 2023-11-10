@@ -17,7 +17,7 @@ A * B => B * A iff B < A
 ```
 
 * Look inside chained operations of the same type to enforce canonical order
-
+NOTE: ok here's where it gets tricky..... need to think more about this.
 ```
 A + (B + C) => B + (A + C) iff B < A
 A * (B * C) => B * (A * C) iff B < A
@@ -33,6 +33,15 @@ A / B => A * B^-1
 ```
 x(A + B) => xA + xB
 (A * B)^x => A^x * B^x
+```
+
+* Operations with zero and one get simplified
+```
+A + 0 => A
+A * 0 => 0
+A * 1 => A
+A ^ 0 => 1
+A ^ 1 => A
 ```
 
 * Operations with constants combine with each other
@@ -57,4 +66,19 @@ A < xA < yA < A^x < A^y < B < xB ...
 A < x
 ```
 
+* Unary ops have their own identities, these don't interact much with the binary op system so aren't listed in full here.
+```
+log(exp(A)) => A
+...
+```
 
+A small worked example:
+
+```
+(A + 0) * ((B * (A / 3)) / B) 
+A * ((B * (A / 3)) / B)
+A * ((B * (A * 1/3)) * B^-1)
+A * A * (B * 1/3) / B
+A^2 * (B * 1/3) * B^-1
+A^2 * (B 
+```
