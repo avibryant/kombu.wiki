@@ -94,3 +94,18 @@ x < A
 ```
 
 # Total ordering
+
+These rewrite rules rely on being able to quickly (ideally O(1)) run a comparator between two nodes, including being able to identify nodes that are (structurally) equal. We'd like to do this without some global hash-cons table, which has been a performance bottleneck in previous versions.
+
+Here are some comparator rules:
+
+* constants sort before non-constants. Two constants are compared by numeric value.
+* parameters sort before operation nodes. Two parameters are compared by an auto-incremented id.
+* binary ops `(A op B)` sort first by `B`, then by `op`, then by `A`
+
+These rules would be enough to provide a total ordering, but not to do it quickly in the case of comparing two large DAGs that are similar or equal.
+
+As an optimization, binary ops where neither side is constant can be tested for equality by identity. This can be achieved by having the `A` node keep a cache for each op from `B -> (A op B)`. This required having a hash map that can use this same comparator.
+
+Something similar can be done for unary ops.
+
