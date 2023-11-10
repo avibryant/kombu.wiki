@@ -1,4 +1,5 @@
-# Question: can we get equivalent symbolic simplifications to Rainier's representation, using a more conventional binary/unary op expression graph, plus rewrite rules?
+# Question:
+Can we get equivalent symbolic simplifications to Rainier's representation, using a more conventional binary/unary op expression graph, plus rewrite rules?
 
 # Observations: 
 * this is really only about the binary operations. The unary operations have their own identities but they are pretty self contained, and the binary ops can safely treat eg `log(x)` as a black box.
