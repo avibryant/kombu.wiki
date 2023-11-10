@@ -3,8 +3,9 @@ Can we get equivalent symbolic simplifications to Rainier's representation, usin
 
 # Observations
 * this is really only about the binary operations. The unary operations have their own identities but they are pretty self contained, and the binary ops can safely treat eg `log(x)` as a black box.
-* the trick to simplification is really _reordering_. It's easy to recognize when two terms can be combined if they are right beside each other in the operation tree.
-* you can only safely reorder commutative operations, so preferencing commutative ops is helpful.
+* most of the simplifications we're interested in can be seen as generalized constant folding, ie, "coefficient folding" and "exponent folding". So we have to have special rules for expressions that involve constants.
+* it's easy to do constant folding if the terms come in just the right order. So really this is a _reordering_ problem. We need to reorder the operations so that the constants that need to be combined are right beside each other.
+* you can only safely reorder commutative operations, but the non-commutative arithmetic operations can be transformed into commutative operations by introducing constants, which can then be safely reordered and folded away.
 
 Here's a crack at it.
 
@@ -24,6 +25,12 @@ A + B => B + A iff B < A
 A * B => B * A iff B < A
 ```
 
+* Normalize non-commutative operations to be commutative
+```
+A - B => A + -1*B
+A / B => A * B^-1
+```
+
 * Look inside chained operations of the same type to enforce canonical order
 ```
 A + (B + C) => B + (A + C) iff B < A
@@ -34,12 +41,6 @@ A * (B * C) => B * (A * C) iff B < A
 ```
 (A + B) + C => A + (B + C)
 (A * B) * C => A * (B * C)
-```
-
-* Normalize non-commutative operations to be commutative
-```
-A - B => A + -1*B
-A / B => A * B^-1
 ```
 
 * Operations with constants distribute
@@ -75,7 +76,14 @@ A + xA => (x+1)A
 A * A^x => A^(x+1)
 ```
 
-* Operations with constants sort with their bare nodes
+* Identical bare nodes combine and introduce constants
+
+```
+A + A => 2*A
+A * A => A^2
+```
+
+* Operations with constants sort with their bare nodes, like operations sort together
 ```
 A < xA < yA < A^x < A^y < B < xB ...
 ```
